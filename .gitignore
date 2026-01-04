@@ -43,3 +43,16 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase (generated)
+lib/firebase_options.dart
+
+# Android local config
+android/local.properties
+android/key.properties
+
+# Web build output
+web/build/
+
+#firebase api
+/android/app/google-services.json

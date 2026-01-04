@@ -6,7 +6,12 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(child: Text("Pegion"),),
+      body: Center(
+        child: Text(
+          "Pegionsss",
+          style: Theme.of(context).textTheme.headlineLarge,
+        ),
+      ),
     );
   }
 }

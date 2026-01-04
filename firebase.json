@@ -1,0 +1,22 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "pegion-c0729",
+          "appId": "1:627033687308:android:90a2977a4b0f739bbcf529",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "pegion-c0729",
+          "configurations": {
+            "android": "1:627033687308:android:90a2977a4b0f739bbcf529",
+            "web": "1:627033687308:web:dc80f12713b3f166bcf529"
+          }
+        }
+      }
+    }
+  }
+}
