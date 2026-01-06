@@ -78,6 +78,8 @@ class AppTheme {
         primary: mauve,
         secondary: blue,
         surface: base,
+        surfaceDim: surface0,
+        surfaceBright: surface1,
         onSurface: text,
         error: red,
         onPrimary: text,

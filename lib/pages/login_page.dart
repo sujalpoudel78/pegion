@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class LoginPage extends StatelessWidget {
-  const LoginPage({super.key});
+  LoginPage({super.key});
+
+  final TextEditingController _email = TextEditingController();
+  final TextEditingController _password = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -20,28 +23,110 @@ class LoginPage extends StatelessWidget {
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
               SizedBox(height: 30),
-              Material(
-                color: Theme.of(context).colorScheme.surface,
-                borderRadius: BorderRadius.circular(18),
-                child: InkWell(
-                  splashColor: Theme.of(context).colorScheme.onSurface,
-                  onTap: () => {},
-                  borderRadius: BorderRadius.circular(18),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(vertical: 21, horizontal: 18),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        FaIcon(FontAwesomeIcons.google),
-                        SizedBox(width: 15),
-                        Text(
-                          'Continue With Google',
-                          style: Theme.of(
-                            context,
-                          ).textTheme.headlineSmall!.copyWith(fontSize: 24),
-                        ),
-                      ],
+              TextField(
+                controller: _email,
+                decoration: InputDecoration(
+                  hint: Text(
+                    "Email",
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                      fontWeight: FontWeight.bold,
                     ),
+                  ),
+                  hintStyle: Theme.of(context).textTheme.bodySmall,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(50),
+                    borderSide: BorderSide(
+                      color: Theme.of(context).colorScheme.surfaceDim,
+                    ),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(50),
+                    borderSide: BorderSide(
+                      color: Theme.of(context).colorScheme.surfaceDim,
+                    ),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(50),
+                    borderSide: BorderSide(
+                      color: Theme.of(context).colorScheme.surfaceBright,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 15),
+              TextField(
+                obscureText: true,
+                controller: _password,
+                decoration: InputDecoration(
+                  hintText: "Password",
+                  hintStyle: Theme.of(context).textTheme.bodySmall,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(50),
+                    borderSide: BorderSide(
+                      color: Theme.of(context).colorScheme.surfaceDim,
+                    ),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(50),
+                    borderSide: BorderSide(
+                      color: Theme.of(context).colorScheme.surfaceDim,
+                    ),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(50),
+                    borderSide: BorderSide(
+                      color: Theme.of(context).colorScheme.surfaceBright,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 15),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.surface,
+                  shape: const StadiumBorder(),
+                ),
+                onPressed: () => {},
+                child: Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.symmetric(vertical: 21, horizontal: 0),
+                  child: Center(
+                    child: Text(
+                      'Login',
+                      style: Theme.of(context).textTheme.headlineSmall!
+                          .copyWith(fontWeight: FontWeight.bold, fontSize: 16),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 30),
+              OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(
+                    color: Theme.of(context).colorScheme.surfaceBright,
+                  ),
+                  // backgroundColor: Theme.of(context).colorScheme.surface,
+                  shape: const StadiumBorder(),
+                ),
+                onPressed: () => {},
+                child: Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.symmetric(vertical: 21, horizontal: 0),
+                  child: Stack(
+                    // mainAxisAlignment: MainAxisAlignment.center,
+                    alignment: Alignment.center,
+                    children: [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: FaIcon(FontAwesomeIcons.google, size: 21),
+                      ),
+                      Text(
+                        'Continue With Google',
+                        style: Theme.of(
+                          context,
+                        ).textTheme.headlineSmall!.copyWith(fontSize: 16),
+                      ),
+                    ],
                   ),
                 ),
               ),
