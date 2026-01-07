@@ -19,6 +19,7 @@ class AppTheme {
     const Color overlay2 = Color(0xFF9399B2);
 
     const Color text = Color(0xFFCDD6F4);
+    const Color textDark = Color(0xFF181825);
     const Color subtext1 = Color(0xFFBAC2DE);
     const Color subtext0 = Color(0xFFA6ADC8);
 
@@ -70,7 +71,7 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: mauve,
-          foregroundColor: text,
+          foregroundColor: textDark,
         ),
       ),
 
