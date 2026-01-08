@@ -28,6 +28,14 @@ class _RegisterPageState extends State<RegisterPage> {
     });
     final authService = AuthController();
 
+    if (_email.text.isEmpty) {
+      setState(() {
+        _errorMessage = 'Please fill all the required fields';
+        _isLoading = false;
+      });
+      return;
+    }
+
     //only procedd if passwords match
     if (_password.text != _confirmPassword.text) {
       setState(() {
@@ -49,7 +57,7 @@ class _RegisterPageState extends State<RegisterPage> {
     if (_errorMessage == null) {
       // pop so authgate can take over
       if (mounted) Navigator.pop(context);
-    } 
+    }
   }
 
   Widget build(BuildContext context) {
@@ -86,7 +94,10 @@ class _RegisterPageState extends State<RegisterPage> {
                     obscure: true,
                     errorMessage:
                         _errorMessage != null &&
-                            _errorMessage!.contains('Password')
+                            (_errorMessage!.contains('Password') ||
+                                _errorMessage!.contains(
+                                  'fill all the required fields',
+                                ))
                         ? _errorMessage
                         : null,
                   ),
@@ -99,7 +110,10 @@ class _RegisterPageState extends State<RegisterPage> {
                     obscure: true,
                     errorMessage:
                         _errorMessage != null &&
-                            _errorMessage!.contains('Password')
+                            (_errorMessage!.contains('Password') ||
+                                _errorMessage!.contains(
+                                  'fill all the required fields',
+                                ))
                         ? _errorMessage
                         : null,
                   ),
