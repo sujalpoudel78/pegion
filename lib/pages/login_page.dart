@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:pegion/features/auth/controller/auth_controller.dart';
+import 'package:pegion/features/auth/ui/auth_field.dart';
+import 'package:pegion/features/auth/ui/filled_button.dart';
+import 'package:pegion/pages/register_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -59,103 +62,23 @@ class _LoginPageState extends State<LoginPage> {
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 SizedBox(height: 30),
-                TextField(
+                AuthField(
+                  textInputAction: TextInputAction.next,
                   controller: _email,
-                  decoration: InputDecoration(
-                    hint: Text(
-                      "Email",
-                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    hintStyle: Theme.of(context).textTheme.bodySmall,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(50),
-                      borderSide: BorderSide(
-                        color: _errorMessage != null
-                            ? Theme.of(context).colorScheme.error
-                            : Theme.of(context).colorScheme.surfaceDim,
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(50),
-                      borderSide: BorderSide(
-                        color: _errorMessage != null
-                            ? Theme.of(context).colorScheme.error
-                            : Theme.of(context).colorScheme.surfaceDim,
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(50),
-                      borderSide: BorderSide(
-                        color: _errorMessage != null
-                            ? Theme.of(context).colorScheme.error
-                            : Theme.of(context).colorScheme.surfaceDim,
-                      ),
-                    ),
-                  ),
+                  hintText: 'Email',
+                  errorMessage: _errorMessage,
                 ),
                 SizedBox(height: 15),
-                TextField(
-                  obscureText: true,
+                AuthField(
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: (_) => login(),
                   controller: _password,
-                  decoration: InputDecoration(
-                    hintText: "Password",
-                    hintStyle: Theme.of(context).textTheme.bodySmall,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(50),
-                      borderSide: BorderSide(
-                        color: _errorMessage != null
-                            ? Theme.of(context).colorScheme.error
-                            : Theme.of(context).colorScheme.surfaceDim,
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(50),
-                      borderSide: BorderSide(
-                        color: _errorMessage != null
-                            ? Theme.of(context).colorScheme.error
-                            : Theme.of(context).colorScheme.surfaceDim,
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(50),
-                      borderSide: BorderSide(
-                        color: _errorMessage != null
-                            ? Theme.of(context).colorScheme.error
-                            : Theme.of(context).colorScheme.surfaceDim,
-                      ),
-                    ),
-                  ),
+                  hintText: 'Password',
+                  obscure: true,
+                  errorMessage: _errorMessage,
                 ),
                 SizedBox(height: 15),
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Theme.of(context).colorScheme.surface,
-                    shape: const StadiumBorder(),
-                  ),
-                  onPressed: _isLoading ? null : login,
-                  child: Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.symmetric(vertical: 21, horizontal: 0),
-                    child: Center(
-                      child: _isLoading
-                          ? SizedBox(
-                              height: 21,
-                              width: 21,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : Text(
-                              'Login',
-                              style: Theme.of(context).textTheme.headlineSmall!
-                                  .copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                  ),
-                            ),
-                    ),
-                  ),
-                ),
+                authButtonFilled(onPressed: login, text: 'Login',isLoading: _isLoading),
                 if (_errorMessage != null) ...[
                   SizedBox(height: 12),
                   Text(
@@ -194,6 +117,23 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ],
                     ),
+                  ),
+                ),
+                SizedBox(height: 10),
+                TextButton(
+                  style: ButtonStyle(
+                    overlayColor: WidgetStatePropertyAll(Colors.transparent),
+                    splashFactory: NoSplash.splashFactory,
+                  ),
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => RegisterPage()),
+                  ),
+                  child: Text(
+                    'Register',
+                    style: Theme.of(
+                      context,
+                    ).textTheme.headlineSmall!.copyWith(fontSize: 12),
                   ),
                 ),
               ],
