@@ -23,7 +23,7 @@ class AuthGate extends StatelessWidget {
         if (user == null) {
           return const LoginPage();
         }
-        return const Home();
+        return Home();
       },
 
       // stream: auth.authState,

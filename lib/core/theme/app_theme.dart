@@ -58,7 +58,7 @@ class AppTheme {
       ),
 
       appBarTheme: const AppBarTheme(
-        backgroundColor: crust,
+        backgroundColor: mantle,
         foregroundColor: text,
         elevation: 0,
       ),
@@ -83,9 +83,9 @@ class AppTheme {
         surfaceBright: surface1,
         onSurface: text,
         error: red,
-        onPrimary: text,
-        onSecondary: text,
-        onError: text,
+        onPrimary: textDark,
+        onSecondary: textDark,
+        onError: textDark,
       ),
 
       inputDecorationTheme: const InputDecorationTheme(

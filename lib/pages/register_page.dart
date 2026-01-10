@@ -28,9 +28,9 @@ class _RegisterPageState extends State<RegisterPage> {
     });
     final authService = AuthController();
 
-    if (_email.text.isEmpty) {
+    if (_email.text.isEmpty || _password.text.isEmpty) {
       setState(() {
-        _errorMessage = 'Please fill all the required fields';
+        _errorMessage = 'Please fill all the given fields';
         _isLoading = false;
       });
       return;
@@ -96,7 +96,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         _errorMessage != null &&
                             (_errorMessage!.contains('Password') ||
                                 _errorMessage!.contains(
-                                  'fill all the required fields',
+                                  'fill all the given fields',
                                 ))
                         ? _errorMessage
                         : null,
@@ -112,7 +112,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         _errorMessage != null &&
                             (_errorMessage!.contains('Password') ||
                                 _errorMessage!.contains(
-                                  'fill all the required fields',
+                                  'fill all the given fields',
                                 ))
                         ? _errorMessage
                         : null,
