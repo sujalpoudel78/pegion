@@ -3,7 +3,6 @@ import 'package:pegion/features/auth/controller/auth_controller.dart';
 import 'package:pegion/features/auth/ui/auth_field.dart';
 import 'package:pegion/features/auth/ui/filled_button.dart';
 import 'package:pegion/features/auth/ui/social_provider_button.dart';
-import 'package:pegion/pages/home.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -13,13 +12,21 @@ class RegisterPage extends StatefulWidget {
 }
 
 class _RegisterPageState extends State<RegisterPage> {
-  @override
+  final TextEditingController _name = TextEditingController();
   final TextEditingController _email = TextEditingController();
   final TextEditingController _password = TextEditingController();
   final TextEditingController _confirmPassword = TextEditingController();
-
   bool _isLoading = false;
   String? _errorMessage;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _email.dispose();
+    _password.dispose();
+    _confirmPassword.dispose();
+    super.dispose();
+  }
 
   void register() async {
     setState(() {
@@ -28,7 +35,7 @@ class _RegisterPageState extends State<RegisterPage> {
     });
     final authService = AuthController();
 
-    if (_email.text.isEmpty || _password.text.isEmpty) {
+    if (_email.text.isEmpty || _password.text.isEmpty || _name.text.isEmpty) {
       setState(() {
         _errorMessage = 'Please fill all the given fields';
         _isLoading = false;
@@ -48,6 +55,7 @@ class _RegisterPageState extends State<RegisterPage> {
     _errorMessage = await authService.register(
       email: _email.text.trim(),
       password: _password.text.trim(),
+      name: _name.text.trim(),
     );
 
     setState(() {
@@ -75,7 +83,15 @@ class _RegisterPageState extends State<RegisterPage> {
                     "Register Now",
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 15),
+                  AuthField(
+                    textInputAction: TextInputAction.next,
+                    controller: _name,
+                    hintText: 'Display Name',
+                    // if it works dont touch it
+                    errorMessage: _name.text.isEmpty ? _errorMessage : null,
+                  ),
+                  SizedBox(height: 15),
                   AuthField(
                     textInputAction: TextInputAction.next,
                     controller: _email,
@@ -86,7 +102,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         ? _errorMessage
                         : null,
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 15),
                   AuthField(
                     textInputAction: TextInputAction.next,
                     controller: _password,
@@ -101,7 +117,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         ? _errorMessage
                         : null,
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 15),
                   AuthField(
                     textInputAction: TextInputAction.done,
                     onSubmitted: (_) => register(),
@@ -117,7 +133,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         ? _errorMessage
                         : null,
                   ),
-                  SizedBox(height: 9),
+                  SizedBox(height: 15),
                   if (_errorMessage != null) ...[
                     Text(
                       _errorMessage!,

@@ -1,8 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:pegion/features/chat/controller/chat_controller.dart';
+import 'package:pegion/features/chat/ui/chat_screen.dart';
 import 'package:pegion/features/chat/ui/user_tile.dart';
 
 class Home extends StatelessWidget {
@@ -12,16 +12,21 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final currentUser = FirebaseAuth.instance.currentUser;
-    final email = currentUser?.email;
-
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 70,
         elevation: 0,
         title: Text('Chats', style: Theme.of(context).textTheme.headlineSmall),
         actions: [
-          IconButton(onPressed: () {}, icon: FaIcon(FontAwesomeIcons.user)),
+          IconButton(
+            onPressed: () async {
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(signoutSnackBar(context));
+              await FirebaseAuth.instance.signOut();
+            },
+            icon: FaIcon(FontAwesomeIcons.arrowRightFromBracket),
+          ),
         ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
@@ -31,26 +36,7 @@ class Home extends StatelessWidget {
           ),
         ),
       ),
-      body: Center(child: Column(
-        children: [
-          UserTile(),
-          UserTile(),
-        ],
-      )),
-    );
-  }
-
-  // Text("signed in as ${email ?? 'unknown'}"),
-  // SizedBox(height: 20),
-  // signoutButton(context),
-
-  ElevatedButton signoutButton(BuildContext context) {
-    return ElevatedButton(
-      onPressed: () async {
-        ScaffoldMessenger.of(context).showSnackBar(signoutSnackBar(context));
-        await FirebaseAuth.instance.signOut();
-      },
-      child: Text("Sign Out"),
+      body: Center(child: _buildUserList()),
     );
   }
 
@@ -83,7 +69,42 @@ class Home extends StatelessWidget {
     return StreamBuilder(
       stream: _chatController.getUsersStream(),
       builder: (context, snapshot) {
-        return CircularProgressIndicator();
+        final allUsers = snapshot.data ?? [];
+        final users = allUsers
+            .where(
+              (user) =>
+                  user['email'] != FirebaseAuth.instance.currentUser?.email,
+            )
+            .toList();
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return Center(child: CircularProgressIndicator());
+        }
+
+        if (snapshot.hasError) {
+          return Center(child: Text('Error loading users'));
+        }
+
+        if (!snapshot.hasData || users.isEmpty) {
+          return Center(child: Text('No users found'));
+        }
+
+        return ListView.builder(
+          itemBuilder: (context, index) {
+            final user = users[index];
+            return UserTile(
+              name: user['name'],
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => ChatScreen(receiverEmail: user['email']),
+                  ),
+                );
+              },
+            );
+          },
+          itemCount: users.length,
+        );
       },
     );
   }
