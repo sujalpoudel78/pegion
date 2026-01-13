@@ -3,9 +3,16 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class UserTile extends StatelessWidget {
   final String name;
+  final String email;
   final void Function()? onTap;
 
-  const UserTile({super.key, required this.name, required this.onTap});
+  const UserTile({
+    super.key,
+    required this.name,
+    required this.email,
+    // required this.createdAt,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +69,7 @@ class UserTile extends StatelessWidget {
                             ).textTheme.headlineSmall!.copyWith(fontSize: 18),
                           ),
                           Text(
-                            name,
+                            email,
                             style: Theme.of(context).textTheme.headlineSmall!
                                 .copyWith(
                                   fontSize: 18,

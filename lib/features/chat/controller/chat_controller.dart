@@ -1,9 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/widgets.dart';
+import 'package:pegion/shared/models/message.dart';
 
 class ChatController {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
 
   // Get the current stream of users
   Stream<List<Map<String, dynamic>>> getUsersStream() {
@@ -32,5 +34,48 @@ class ChatController {
     } else {
       debugPrint('user already exists');
     }
+  }
+
+  Future<void> sendMessage(String receiverID, String message) async {
+    if (_auth.currentUser == null) return;
+    // get current user info
+    final String currentUserID = _auth.currentUser!.uid;
+    final String currentUserEmail = _auth.currentUser!.email!;
+    final Timestamp timestamp = Timestamp.now();
+
+    // create message
+    Message newMessage = Message(
+      senderEmail: currentUserEmail,
+      senderID: currentUserID,
+      receiverID: receiverID,
+      message: message,
+      timestamp: timestamp,
+    );
+
+    // construct a chat room
+    List<String> ids = [currentUserID, receiverID];
+    ids.sort();
+    String chatRoomID = ids.join('_');
+
+    // add message to database
+    await _firestore
+        .collection("chat_rooms")
+        .doc(chatRoomID)
+        .collection("messages")
+        .add(newMessage.toMap());
+  }
+
+  Stream<QuerySnapshot> getMessages(String userID, String otherUserID) {
+    // construct a chat room
+    List<String> ids = [userID, otherUserID];
+    ids.sort();
+    String chatRoomID = ids.join('_');
+
+    return _firestore
+        .collection("chat_rooms")
+        .doc(chatRoomID)
+        .collection("messages")
+        .orderBy("timestamp", descending: false)
+        .snapshots();
   }
 }

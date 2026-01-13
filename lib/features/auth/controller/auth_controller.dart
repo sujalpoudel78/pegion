@@ -4,6 +4,8 @@ import 'package:pegion/features/chat/controller/chat_controller.dart';
 class AuthController {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final ChatController _chatController = ChatController();
+  String get currentUserID => _auth.currentUser!.uid;
+
 
   // get auth state changes
   Stream<User?> get authState => _auth.authStateChanges();

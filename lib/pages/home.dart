@@ -93,11 +93,15 @@ class Home extends StatelessWidget {
             final user = users[index];
             return UserTile(
               name: user['name'],
+              email: user['email'],
               onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => ChatScreen(receiverEmail: user['email']),
+                    builder: (_) => ChatScreen(
+                      receiverEmail: user['email'],
+                      receiverID: user['uid'],
+                    ),
                   ),
                 );
               },
