@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:pegion/features/auth/controller/auth_controller.dart';
 import 'package:pegion/features/auth/ui/auth_field.dart';
 import 'package:pegion/features/chat/controller/chat_controller.dart';
+import 'package:pegion/features/chat/ui/chat_bubble.dart';
 
 class ChatScreen extends StatefulWidget {
   final String receiverEmail;
@@ -27,16 +28,23 @@ class _ChatScreenState extends State<ChatScreen> {
   final ChatController _chatController = ChatController();
   final AuthController _authController = AuthController();
 
+  final ScrollController _scrollController = ScrollController();
+
   // send message function
   void sendMessage() async {
-    if (_messageController.text.isNotEmpty) {
-      await _chatController.sendMessage(
-        widget.receiverID,
-        _messageController.text,
-      );
-    }
-    // clear message box
+    final text = _messageController.text;
     _messageController.clear();
+    // scroll to bottom
+    _scrollController.animateTo(
+      0.0, // because reversed: bottom = 0
+      duration: Duration(milliseconds: 300),
+      curve: Curves.easeOut,
+    );
+
+    if (text.isNotEmpty) {
+      await _chatController.sendMessage(widget.receiverID, text);
+    }
+
   }
 
   @override
@@ -68,6 +76,7 @@ class _ChatScreenState extends State<ChatScreen> {
           child: Column(
             children: [
               Expanded(child: _buildMessageList()),
+              SizedBox(height: 10),
               _buildUserInput(),
             ],
           ),
@@ -89,10 +98,12 @@ class _ChatScreenState extends State<ChatScreen> {
         }
 
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return CircularProgressIndicator();
+          return Center(child: CircularProgressIndicator());
         }
 
         return ListView(
+          reverse: true,
+          controller: _scrollController,
           children: snapshot.data!.docs
               .map((doc) => _buildMessageItem(doc))
               .toList(),
@@ -104,7 +115,20 @@ class _ChatScreenState extends State<ChatScreen> {
   // build each message item
   Widget _buildMessageItem(DocumentSnapshot doc) {
     Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
-    return Text(data['message']);
+
+    // check if current user
+    bool isCurrenUser = data['senderID'] == _authController.currentUserID;
+
+    // align right for sent messages
+    var alignment = isCurrenUser ? Alignment.centerRight : Alignment.centerLeft;
+    return Container(
+      alignment: alignment,
+      child: Column(
+        children: [
+          ChatBubble(message: data['message'], isCurrenUser: isCurrenUser),
+        ],
+      ),
+    );
   }
 
   Widget _buildUserInput() {
@@ -112,7 +136,12 @@ class _ChatScreenState extends State<ChatScreen> {
       children: [
         Expanded(
           // TODO : create a proper text field
-          child: AuthField(controller: _messageController, hintText: 'Message'),
+          child: AuthField(
+            controller: _messageController,
+            hintText: 'Message',
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => sendMessage(),
+          ),
         ),
         IconButton(
           onPressed: sendMessage,

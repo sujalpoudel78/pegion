@@ -83,7 +83,7 @@ class UserTile extends StatelessWidget {
                 ],
               ),
               Text(
-                name,
+                '',
                 style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                   fontSize: 18,
                   fontVariations: [FontVariation('wght', 400)],

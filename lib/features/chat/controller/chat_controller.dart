@@ -57,12 +57,17 @@ class ChatController {
     ids.sort();
     String chatRoomID = ids.join('_');
 
+    final chatRoomRef = _firestore.collection("chat_rooms").doc(chatRoomID);
+
     // add message to database
-    await _firestore
-        .collection("chat_rooms")
-        .doc(chatRoomID)
-        .collection("messages")
-        .add(newMessage.toMap());
+    await chatRoomRef.collection("messages").add(newMessage.toMap());
+
+    await chatRoomRef.set({
+      'users': ids,
+      'lastMessage': message,
+      'lastMessageTime': timestamp,
+      'lastSenderID': currentUserID,
+    }, SetOptions(merge: true));
   }
 
   Stream<QuerySnapshot> getMessages(String userID, String otherUserID) {
@@ -75,7 +80,7 @@ class ChatController {
         .collection("chat_rooms")
         .doc(chatRoomID)
         .collection("messages")
-        .orderBy("timestamp", descending: false)
+        .orderBy("timestamp", descending: true)
         .snapshots();
   }
 }
