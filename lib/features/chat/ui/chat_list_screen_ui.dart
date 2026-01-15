@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:pegion/features/chat/controller/chat_controller.dart';
@@ -12,9 +13,25 @@ class ChatListScreenUi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currentUserID = FirebaseAuth.instance.currentUser!.uid;
-    final currentUserName =
-        FirebaseAuth.instance.currentUser!.displayName ?? 'unknown';
-    return Scaffold(body: _buildChatList(currentUserID, currentUserName));
+
+    return StreamBuilder<DocumentSnapshot>(
+      stream: FirebaseFirestore.instance
+          .collection('Users')
+          .doc(currentUserID)
+          .snapshots(),
+      builder: (context, userSnapshot) {
+        if (!userSnapshot.hasData) {
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
+        }
+
+        final currentUserName = userSnapshot.data!.get('name') ?? 'unknown';
+
+        // Now call your existing _buildChatList with currentUserName
+        return Scaffold(body: _buildChatList(currentUserID, currentUserName));
+      },
+    );
   }
 
   Widget _buildChatList(String currentUserID, String currentUserName) {
@@ -40,26 +57,23 @@ class ChatListScreenUi extends StatelessWidget {
           itemBuilder: (context, index) {
             final chat = chats[index].data() as Map<String, dynamic>;
 
+            // get the other user's ID
+            final otherUserID = (chat['users'] as List).firstWhere(
+              (id) => id != currentUserID,
+            );
+            final otherUserEmail = (chat['usersEmails'] as List).firstWhere(
+              (email) => email != FirebaseAuth.instance.currentUser!.email,
+            );
+            final otherUserName = (chat['usersNames'] as List).firstWhere(
+              (name) => name != currentUserName,
+              orElse: () => 'Unknown',
+            );
+
             return UserTile(
               // HACK: conatcts usertile tile reuse, so thats why it says email
               email: chat['lastMessage'] ?? '',
-              name: (chat['usersNames'] as List).firstWhere(
-                (name) => name != currentUserName,
-                orElse: () => 'Unknown',
-              ),
+              name: otherUserName,
               onTap: () {
-                final otherUserID = (chat['users'] as List).firstWhere(
-                  (id) => id != currentUserID,
-                );
-                final otherUserEmail = (chat['usersEmails'] as List).firstWhere(
-                  (email) => email != FirebaseAuth.instance.currentUser!.email,
-                );
-
-                final otherUserName = (chat['usersNames'] as List).firstWhere(
-                  (name) => name != currentUserName,
-                  orElse: () => 'Unknown',
-                );
-
                 Navigator.push(
                   context,
                   MaterialPageRoute(

@@ -96,8 +96,10 @@ class _ChatScreenState extends State<ChatScreen> {
     String senderID = _authController.currentUserID;
     print('senderID: $senderID');
 
+    final currentUserID = _authController.currentUserID;
     return StreamBuilder(
-      stream: _chatController.getMessages(widget.receiverID, senderID),
+      stream: _chatController.getMessages(currentUserID, widget.receiverID),
+
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Text('Error');

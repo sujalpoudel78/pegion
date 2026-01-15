@@ -47,7 +47,12 @@ class ChatController {
     // get current user info
     final String currentUserID = _auth.currentUser!.uid;
     final String currentUserEmail = _auth.currentUser!.email!;
-    final String currentUserName = _auth.currentUser!.displayName!;
+    final currentUserDoc = await _firestore
+        .collection('Users')
+        .doc(currentUserID)
+        .get();
+
+    final currentUserName = currentUserDoc.data()?['name'] ?? 'unnamed';
 
     final Timestamp timestamp = Timestamp.now();
 
