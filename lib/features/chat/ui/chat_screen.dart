@@ -9,11 +9,13 @@ import 'package:pegion/features/chat/ui/chat_bubble.dart';
 class ChatScreen extends StatefulWidget {
   final String receiverEmail;
   final String receiverID;
+  final String receiverName;
 
-  ChatScreen({
+  const ChatScreen({
     super.key,
     required this.receiverEmail,
     required this.receiverID,
+    required this.receiverName,
   });
 
   @override
@@ -42,9 +44,13 @@ class _ChatScreenState extends State<ChatScreen> {
     );
 
     if (text.isNotEmpty) {
-      await _chatController.sendMessage(widget.receiverID, text);
+      await _chatController.sendMessage(
+        widget.receiverID,
+        widget.receiverEmail,
+        widget.receiverName,
+        text,
+      );
     }
-
   }
 
   @override

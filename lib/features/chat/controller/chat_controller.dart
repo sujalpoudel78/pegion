@@ -36,11 +36,19 @@ class ChatController {
     }
   }
 
-  Future<void> sendMessage(String receiverID, String message) async {
+  Future<void> sendMessage(
+    String receiverID,
+    String receiverEmail,
+    String receiverName,
+    String message,
+  ) async {
     if (_auth.currentUser == null) return;
+
     // get current user info
     final String currentUserID = _auth.currentUser!.uid;
     final String currentUserEmail = _auth.currentUser!.email!;
+    final String currentUserName = _auth.currentUser!.displayName!;
+
     final Timestamp timestamp = Timestamp.now();
 
     // create message
@@ -64,8 +72,10 @@ class ChatController {
 
     await chatRoomRef.set({
       'users': ids,
+      'usersEmails': [currentUserEmail, receiverEmail],
+      'usersNames': [currentUserName, receiverName],
       'lastMessage': message,
-      'lastMessageTime': timestamp,
+      'lastMessageAt': timestamp,
       'lastSenderID': currentUserID,
     }, SetOptions(merge: true));
   }
@@ -81,6 +91,15 @@ class ChatController {
         .doc(chatRoomID)
         .collection("messages")
         .orderBy("timestamp", descending: true)
+        .snapshots();
+  }
+
+  Stream<QuerySnapshot> getChatUserStream(String currentUserID) {
+    return _firestore
+        .collection('chat_rooms')
+        .where('users', arrayContains: currentUserID)
+        .where('lastMessageAt', isNull: false)
+        .orderBy('lastMessageAt', descending: true)
         .snapshots();
   }
 }
