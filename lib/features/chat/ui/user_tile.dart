@@ -4,7 +4,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 class UserTile extends StatelessWidget {
   final String name;
   final String email;
-  final void Function()? onTap;
+  final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
 
   const UserTile({
     super.key,
@@ -12,6 +13,7 @@ class UserTile extends StatelessWidget {
     required this.email,
     // required this.createdAt,
     required this.onTap,
+    this.onLongPress,
   });
 
   @override
@@ -20,8 +22,9 @@ class UserTile extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         splashColor: Theme.of(context).colorScheme.surfaceDim,
-        highlightColor: Colors.transparent,
+        highlightColor: Theme.of(context).colorScheme.surfaceDim,
         onTap: onTap,
+        onLongPress: onLongPress,
         child: Container(
           padding: EdgeInsets.all(18),
           decoration: BoxDecoration(

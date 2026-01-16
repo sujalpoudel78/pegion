@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:pegion/features/chat/controller/chat_controller.dart';
 import 'package:pegion/features/chat/ui/chat_screen.dart';
 import 'package:pegion/features/chat/ui/user_tile.dart';
@@ -9,6 +10,96 @@ class ChatListScreenUi extends StatelessWidget {
   ChatListScreenUi({super.key});
 
   final ChatController _chatController = ChatController();
+
+  void _showDeleteDialog(BuildContext context, String chatRoomID) {
+    showModalBottomSheet(
+      context: context,
+      builder: (sheetContext) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 30),
+          child: Wrap(
+            // mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: InkWell(
+                  splashColor: Theme.of(context).colorScheme.surfaceDim,
+                  highlightColor: Colors.transparent,
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    showDialog(
+                      context: context,
+                      builder: (_) => AlertDialog(
+                        title: Text('Are you sure?'),
+                        content: SingleChildScrollView(
+                          child: ListBody(
+                            children: [
+                              Text(
+                                'This will delete all you chats with this user',
+                              ),
+                              Text(
+                                'This action cannot be undone',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  // color: Theme.of(context).colorScheme.error,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () {
+                              _chatController.deleteChatRoom(chatRoomID);
+                              Navigator.pop(context);
+                            },
+                            child: Text(
+                              'Yes',
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: Text('No'),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                  child: Container(
+                    padding: EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                    child: Row(
+                      children: [
+                        FaIcon(
+                          color: Theme.of(context).colorScheme.error,
+                          FontAwesomeIcons.trash,
+                        ),
+                        SizedBox(width: 20),
+                        Text(
+                          'Delete',
+                          style: Theme.of(context).textTheme.bodyLarge!
+                              .copyWith(
+                                fontVariations: [FontVariation('wght', 600)],
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,33 +148,41 @@ class ChatListScreenUi extends StatelessWidget {
           itemBuilder: (context, index) {
             final chat = chats[index].data() as Map<String, dynamic>;
 
-            // get the other user's ID
-            final otherUserID = (chat['users'] as List).firstWhere(
+            // get the other user's details
+            final receiverID = (chat['users'] as List).firstWhere(
               (id) => id != currentUserID,
             );
-            final otherUserEmail = (chat['usersEmails'] as List).firstWhere(
+            final receiverEmail = (chat['usersEmails'] as List).firstWhere(
               (email) => email != FirebaseAuth.instance.currentUser!.email,
             );
-            final otherUserName = (chat['usersNames'] as List).firstWhere(
+            final receiverName = (chat['usersNames'] as List).firstWhere(
               (name) => name != currentUserName,
               orElse: () => 'Unknown',
             );
 
+            // get chatroom id
+            List<String> ids = [currentUserID, receiverID];
+            ids.sort();
+            String chatRoomID = ids.join('_');
+
             return UserTile(
               // HACK: conatcts usertile tile reuse, so thats why it says email
               email: chat['lastMessage'] ?? '',
-              name: otherUserName,
+              name: receiverName,
               onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (_) => ChatScreen(
-                      receiverID: otherUserID,
-                      receiverEmail: otherUserEmail,
-                      receiverName: otherUserName,
+                      receiverID: receiverID,
+                      receiverEmail: receiverEmail,
+                      receiverName: receiverName,
                     ),
                   ),
                 );
+              },
+              onLongPress: () {
+                _showDeleteDialog(context, chatRoomID);
               },
             );
           },

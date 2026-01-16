@@ -36,6 +36,7 @@ class ChatController {
     }
   }
 
+  // send messages
   Future<void> sendMessage(
     String receiverID,
     String receiverEmail,
@@ -85,6 +86,7 @@ class ChatController {
     }, SetOptions(merge: true));
   }
 
+  // get messages
   Stream<QuerySnapshot> getMessages(String userID, String otherUserID) {
     // construct a chat room
     List<String> ids = [userID, otherUserID];
@@ -99,6 +101,7 @@ class ChatController {
         .snapshots();
   }
 
+  // get users only if they have chat history
   Stream<QuerySnapshot> getChatUserStream(String currentUserID) {
     return _firestore
         .collection('chat_rooms')
@@ -106,5 +109,20 @@ class ChatController {
         .where('lastMessageAt', isNull: false)
         .orderBy('lastMessageAt', descending: true)
         .snapshots();
+  }
+
+  // delete chat room
+  Future<void> deleteChatRoom(String chatRoomID) async {
+    final chatref = _firestore.collection('chat_rooms').doc(chatRoomID);
+
+    final messages = await chatref.collection('messages').get();
+
+    // IMP delete the messages first so that they arent orphaned after deleting chatref collection
+    for (final doc in messages.docs) {
+      await doc.reference.delete();
+    }
+
+    // delete the collection
+    await chatref.delete();
   }
 }
