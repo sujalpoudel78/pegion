@@ -64,8 +64,8 @@ class AppTheme {
       ),
 
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: blue,
-        foregroundColor: text,
+        backgroundColor: mauve,
+        foregroundColor: Colors.white,
       ),
 
       elevatedButtonTheme: ElevatedButtonThemeData(

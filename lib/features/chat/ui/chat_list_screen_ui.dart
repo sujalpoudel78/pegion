@@ -150,8 +150,9 @@ class ChatListScreenUi extends StatelessWidget {
                   WidgetSpan(
                     // alignment: PlaceholderAlignment.middle,
                     child: FaIcon(
-                      FontAwesomeIcons.addressBook,
+                      FontAwesomeIcons.plus,
                       color: Theme.of(context).colorScheme.onSurface,
+                      size: 18,
                     ),
                   ),
                   TextSpan(text: '\nicon to start a chat'),

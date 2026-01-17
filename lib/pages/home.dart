@@ -16,15 +16,6 @@ class Home extends StatelessWidget {
         title: Text('Chats', style: Theme.of(context).textTheme.headlineSmall),
         actions: [
           IconButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => ContactsScreen()),
-              );
-            },
-            icon: FaIcon(FontAwesomeIcons.addressBook),
-          ),
-          IconButton(
             onPressed: () async {
               ScaffoldMessenger.of(
                 context,
@@ -43,6 +34,13 @@ class Home extends StatelessWidget {
         ),
       ),
       body: Center(child: ChatListScreenUi()),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => ContactsScreen()),
+        ),
+        child: FaIcon(FontAwesomeIcons.plus),
+      ),
     );
   }
 
