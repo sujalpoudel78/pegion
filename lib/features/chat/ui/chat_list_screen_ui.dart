@@ -52,6 +52,12 @@ class ChatListScreenUi extends StatelessWidget {
                         actions: [
                           TextButton(
                             onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: Text('No'),
+                          ),
+                          TextButton(
+                            onPressed: () {
                               _chatController.deleteChatRoom(chatRoomID);
                               Navigator.pop(context);
                             },
@@ -61,12 +67,6 @@ class ChatListScreenUi extends StatelessWidget {
                                 color: Theme.of(context).colorScheme.error,
                               ),
                             ),
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pop(context);
-                            },
-                            child: Text('No'),
                           ),
                         ],
                       ),
@@ -134,11 +134,31 @@ class ChatListScreenUi extends StatelessWidget {
         }
 
         if (snapshot.hasError) {
-          return const Text('error');
+          return Center(child: Text('error'));
         }
 
         if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-          return const Text('no chats yet');
+          return Center(
+            child: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge!.copyWith(fontSize: 15),
+                children: [
+                  TextSpan(text: 'No chats yet \n Click on the\n'),
+                  WidgetSpan(
+                    // alignment: PlaceholderAlignment.middle,
+                    child: FaIcon(
+                      FontAwesomeIcons.addressBook,
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
+                  ),
+                  TextSpan(text: '\nicon to start a chat'),
+                ],
+              ),
+            ),
+          );
         }
 
         final chats = snapshot.data!.docs;
