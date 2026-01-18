@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:pegion/features/auth/controller/auth_controller.dart';
 import 'package:pegion/features/auth/ui/auth_field.dart';
 import 'package:pegion/features/auth/ui/filled_button.dart';
-import 'package:pegion/features/auth/ui/social_provider_button.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -68,6 +67,7 @@ class _RegisterPageState extends State<RegisterPage> {
     }
   }
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
@@ -156,9 +156,9 @@ class _RegisterPageState extends State<RegisterPage> {
                       fontFamily: 'Satoshi',
                     ),
                   ),
-                  SizedBox(height: 20),
-                  SocialProviderButton(),
-                  SizedBox(height: 20),
+                  // SizedBox(height: 20),
+                  // SocialProviderButton(),
+                  // SizedBox(height: 20),
                   TextButton(
                     onPressed: () => Navigator.pop(context),
                     child: Text(

@@ -103,7 +103,11 @@ class ChatListScreenUi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final currentUserID = FirebaseAuth.instance.currentUser!.uid;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    final currentUserID = user.uid;
 
     return StreamBuilder<DocumentSnapshot>(
       stream: FirebaseFirestore.instance

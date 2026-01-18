@@ -56,3 +56,6 @@ web/build/
 
 #firebase api
 /android/app/google-services.json
+
+#ENV
+lib/core/constants/env.dart

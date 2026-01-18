@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:pegion/features/auth/controller/auth_controller.dart';
 import 'package:pegion/features/auth/ui/auth_field.dart';
 import 'package:pegion/features/auth/ui/filled_button.dart';
+import 'package:pegion/features/auth/ui/social_provider_button.dart';
 import 'package:pegion/pages/register_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -17,8 +17,10 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController _password = TextEditingController();
 
   bool _isLoading = false;
+  bool _isGoogleLoading = false;
   String? _errorMessage;
 
+  // email pass login
   void login() async {
     setState(() {
       _isLoading = true;
@@ -38,6 +40,31 @@ class _LoginPageState extends State<LoginPage> {
       });
     } finally {
       if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  // google login
+  void loginWithGoogle() async {
+    setState(() {
+      _isGoogleLoading = true;
+      _errorMessage = null;
+    });
+
+    final authService = AuthController();
+    try {
+      await authService.signInWithGoogle();
+      if (mounted) {
+        debugPrint('Google Sign-In success');
+      }
+    } catch (e) {
+      debugPrint('Google Sign-In error: $e');
+      if (mounted) {
+        setState(() {
+          _errorMessage = 'Google Sign-In Failed';
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _isGoogleLoading = false);
     }
   }
 
@@ -103,44 +130,9 @@ class _LoginPageState extends State<LoginPage> {
                             ),
                           ],
                           SizedBox(height: 30),
-                          OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              side: BorderSide(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.surfaceBright,
-                              ),
-                              // backgroundColor: Theme.of(context).colorScheme.surface,
-                              shape: const StadiumBorder(),
-                            ),
-                            onPressed: () => {},
-                            child: Container(
-                              width: double.infinity,
-                              padding: EdgeInsets.symmetric(
-                                vertical: 21,
-                                horizontal: 0,
-                              ),
-                              child: Stack(
-                                // mainAxisAlignment: MainAxisAlignment.center,
-                                alignment: Alignment.center,
-                                children: [
-                                  Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: FaIcon(
-                                      FontAwesomeIcons.google,
-                                      size: 21,
-                                    ),
-                                  ),
-                                  Text(
-                                    'Continue With Google',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headlineSmall!
-                                        .copyWith(fontSize: 16),
-                                  ),
-                                ],
-                              ),
-                            ),
+                          SocialProviderButton(
+                            onPressed: loginWithGoogle,
+                            isLoading: _isGoogleLoading,
                           ),
                           SizedBox(height: 10),
                           TextButton(
