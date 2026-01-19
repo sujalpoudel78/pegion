@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:pegion/features/chat/ui/chat_list_screen_ui.dart';
 import 'package:pegion/features/chat/ui/contacts_screen.dart';
+import 'package:pegion/features/chat/ui/profile_page.dart';
 
 class Home extends StatelessWidget {
   Home({super.key});
@@ -16,13 +17,13 @@ class Home extends StatelessWidget {
         title: Text('Chats', style: Theme.of(context).textTheme.headlineSmall),
         actions: [
           IconButton(
-            onPressed: () async {
-              ScaffoldMessenger.of(
+            onPressed: () {
+              Navigator.push(
                 context,
-              ).showSnackBar(signoutSnackBar(context));
-              await FirebaseAuth.instance.signOut();
+                MaterialPageRoute(builder: (_) => ProfilePage()),
+              );
             },
-            icon: FaIcon(FontAwesomeIcons.arrowRightFromBracket),
+            icon: FaIcon(FontAwesomeIcons.solidUser),
           ),
         ],
         bottom: PreferredSize(
@@ -39,33 +40,10 @@ class Home extends StatelessWidget {
           context,
           MaterialPageRoute(builder: (_) => ContactsScreen()),
         ),
-        child: FaIcon(FontAwesomeIcons.plus),
+        child: FaIcon(FontAwesomeIcons.solidPenToSquare),
       ),
     );
   }
 
-  SnackBar signoutSnackBar(BuildContext context) {
-    return SnackBar(
-      backgroundColor: Theme.of(context).colorScheme.surfaceDim,
-      content: Flex(
-        direction: Axis.horizontal,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: FaIcon(FontAwesomeIcons.circleXmark),
-          ),
-          Text(
-            'Signed out',
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium!.copyWith(fontSize: 15),
-          ),
-        ],
-      ),
-      behavior: SnackBarBehavior.floating,
-      margin: EdgeInsets.all(8),
-      duration: Duration(seconds: 3),
-      shape: StadiumBorder(),
-    );
-  }
+  
 }

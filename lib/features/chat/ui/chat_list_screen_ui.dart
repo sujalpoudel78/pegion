@@ -154,7 +154,7 @@ class ChatListScreenUi extends StatelessWidget {
                   WidgetSpan(
                     // alignment: PlaceholderAlignment.middle,
                     child: FaIcon(
-                      FontAwesomeIcons.plus,
+                      FontAwesomeIcons.solidPenToSquare,
                       color: Theme.of(context).colorScheme.onSurface,
                       size: 18,
                     ),

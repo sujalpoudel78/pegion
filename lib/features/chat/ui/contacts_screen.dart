@@ -15,7 +15,7 @@ class ContactsScreen extends StatelessWidget {
       appBar: AppBar(
         toolbarHeight: 70,
         elevation: 0,
-        title: Text('Chats', style: Theme.of(context).textTheme.headlineSmall),
+        title: Text('Contacts', style: Theme.of(context).textTheme.headlineSmall),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Container(

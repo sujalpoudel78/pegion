@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+
+class ProfileSettingsTile extends StatelessWidget {
+  final String label;
+  final Icon icon;
+  const ProfileSettingsTile({
+    super.key,
+    required this.label,
+    required this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Theme.of(context).colorScheme.surfaceDim,
+      highlightColor: Theme.of(context).colorScheme.surfaceDim,
+      onTap: () {},
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 25, horizontal: 20),
+        // decoration: BoxDecoration(
+        //   border: Border.all(color: Colors.red),
+        // ),
+        child: Row(
+          children: [
+            icon,
+            SizedBox(width: 20),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 18,
+                fontVariations: [FontVariation('wght', 600)],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

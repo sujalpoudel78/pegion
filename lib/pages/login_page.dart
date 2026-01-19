@@ -35,9 +35,21 @@ class _LoginPageState extends State<LoginPage> {
       );
     } catch (e) {
       debugPrint(e.toString());
-      setState(() {
-        _errorMessage = "Invalid Credentials";
-      });
+
+      if (e.toString().contains('network-request-failed')) {
+        setState(() {
+          _errorMessage = "Check your network and try again";
+        });
+      } else if(e.toString().contains('invalid-credential')){
+        setState(() {
+          _errorMessage = "Invalid Credentials";
+        });
+      } else{
+        setState(() {
+          _errorMessage = e.toString();
+        });
+        
+      }
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
