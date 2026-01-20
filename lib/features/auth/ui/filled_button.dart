@@ -17,7 +17,7 @@ class authButtonFilled extends StatelessWidget {
     return FilledButton(
       onPressed: isLoading ? null : onPressed,
       style: FilledButton.styleFrom(
-        backgroundColor: Theme.of(context).colorScheme.surface,
+        backgroundColor: Theme.of(context).colorScheme.primary,
         shape: const StadiumBorder(),
       ),
       // onPressed: isLoading ? null : login,
@@ -36,6 +36,7 @@ class authButtonFilled extends StatelessWidget {
                   style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
+                    color: Theme.of(context).colorScheme.onPrimary,
                   ),
                 ),
         ),

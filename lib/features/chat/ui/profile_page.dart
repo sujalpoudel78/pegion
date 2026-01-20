@@ -1,10 +1,13 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:pegion/features/chat/ui/details_page.dart';
 import 'package:pegion/features/chat/ui/profile_settings_tile.dart';
 
 class ProfilePage extends StatefulWidget {
-  const ProfilePage({super.key});
+
+  ProfilePage({super.key});
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();
@@ -41,6 +44,10 @@ class _ProfilePageState extends State<ProfilePage> {
                 ProfileSettingsTile(
                   label: 'Details',
                   icon: FaIcon(FontAwesomeIcons.solidUser),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => DetailsPage()),
+                  ),
                 ),
                 ProfileSettingsTile(
                   label: 'Password',

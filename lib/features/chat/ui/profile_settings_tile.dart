@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 class ProfileSettingsTile extends StatelessWidget {
   final String label;
   final Icon icon;
+  final VoidCallback? onTap;
   const ProfileSettingsTile({
     super.key,
     required this.label,
     required this.icon,
+    this.onTap,
   });
 
   @override
@@ -14,7 +16,7 @@ class ProfileSettingsTile extends StatelessWidget {
     return InkWell(
       splashColor: Theme.of(context).colorScheme.surfaceDim,
       highlightColor: Theme.of(context).colorScheme.surfaceDim,
-      onTap: () {},
+      onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 25, horizontal: 20),
         // decoration: BoxDecoration(

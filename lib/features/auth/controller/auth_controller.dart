@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:pegion/core/constants/env.dart';
@@ -7,17 +8,14 @@ class AuthController {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final ChatController _chatController = ChatController();
   final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   String get currentUserID => _auth.currentUser!.uid;
 
   Future<void> initializeGoogle() async {
-    await _googleSignIn.initialize(
-      serverClientId:
-          googleServerClientId
-    );
+    await _googleSignIn.initialize(serverClientId: googleServerClientId);
   }
 
-  // get auth state changes
   Stream<User?> get authState => _auth.authStateChanges();
 
   // sign in with email and password
@@ -69,7 +67,7 @@ class AuthController {
   // google login
   Future<UserCredential> signInWithGoogle() async {
     try {
-     await initializeGoogle();
+      await initializeGoogle();
 
       final GoogleSignInAccount googleUser = await _googleSignIn.authenticate();
 
@@ -115,9 +113,13 @@ class AuthController {
     }
   }
 
-  // sign out
   Future<void> signOut() async {
     await _googleSignIn.signOut();
     await _auth.signOut();
+  }
+
+  Future<void> changeName(String newName) async {
+    final uid = FirebaseAuth.instance.currentUser!.uid;
+    await _firestore.collection('Users').doc(uid).update({'name': newName});
   }
 }
