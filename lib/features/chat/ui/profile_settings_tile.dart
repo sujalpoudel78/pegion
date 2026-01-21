@@ -18,7 +18,7 @@ class ProfileSettingsTile extends StatelessWidget {
       highlightColor: Theme.of(context).colorScheme.surfaceDim,
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 25, horizontal: 20),
+        padding: EdgeInsets.symmetric(vertical: 27, horizontal: 20),
         // decoration: BoxDecoration(
         //   border: Border.all(color: Colors.red),
         // ),

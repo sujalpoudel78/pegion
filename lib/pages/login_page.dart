@@ -40,15 +40,14 @@ class _LoginPageState extends State<LoginPage> {
         setState(() {
           _errorMessage = "Check your network and try again";
         });
-      } else if(e.toString().contains('invalid-credential')){
+      } else if (e.toString().contains('invalid-credential')) {
         setState(() {
           _errorMessage = "Invalid Credentials";
         });
-      } else{
+      } else {
         setState(() {
           _errorMessage = e.toString();
         });
-        
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -162,9 +161,13 @@ class _LoginPageState extends State<LoginPage> {
                             ),
                             child: Text(
                               'Register',
-                              style: Theme.of(
-                                context,
-                              ).textTheme.headlineSmall!.copyWith(fontSize: 12),
+                              style: Theme.of(context).textTheme.headlineSmall!
+                                  .copyWith(
+                                    fontSize: 12,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
+                                  ),
                             ),
                           ),
                         ],

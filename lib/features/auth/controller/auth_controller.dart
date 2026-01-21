@@ -11,6 +11,7 @@ class AuthController {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   String get currentUserID => _auth.currentUser!.uid;
+  String get currentUserEmail => _auth.currentUser!.email!;
 
   Future<void> initializeGoogle() async {
     await _googleSignIn.initialize(serverClientId: googleServerClientId);
@@ -121,5 +122,9 @@ class AuthController {
   Future<void> changeName(String newName) async {
     final uid = FirebaseAuth.instance.currentUser!.uid;
     await _firestore.collection('Users').doc(uid).update({'name': newName});
+  }
+
+  Future<void> sendPasswordReset() async {
+    await _auth.sendPasswordResetEmail(email: currentUserEmail);
   }
 }

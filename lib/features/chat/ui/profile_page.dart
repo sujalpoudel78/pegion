@@ -1,12 +1,11 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:pegion/features/auth/controller/auth_controller.dart';
 import 'package:pegion/features/chat/ui/details_page.dart';
 import 'package:pegion/features/chat/ui/profile_settings_tile.dart';
 
 class ProfilePage extends StatefulWidget {
-
   ProfilePage({super.key});
 
   @override
@@ -14,6 +13,20 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
+  final AuthController _authController = AuthController();
+
+  Future passwordReset() async {
+    try {
+      showCustomSnackbar(
+        icon: FaIcon(FontAwesomeIcons.check),
+        label: 'Check your email to continue',
+      );
+      _authController.sendPasswordReset();
+    } on FirebaseAuthException catch (e) {
+      showCustomSnackbar(label: e.toString());
+    }
+  }
+
   bool _isSignoutLoading = false;
 
   @override
@@ -50,19 +63,18 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ),
                 ProfileSettingsTile(
-                  label: 'Password',
+                  label: 'Reset Password',
                   icon: FaIcon(FontAwesomeIcons.lock),
+                  onTap: () => passwordReset(),
                 ),
+                // TextField() TODO remove this
               ],
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 9),
               child: FilledButton(
                 onPressed: () async {
                   await signOut();
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(signoutSnackBar(context));
                   Navigator.pop(context);
                 },
                 style: FilledButton.styleFrom(
@@ -72,7 +84,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 // onPressed: isLoading ? null : login,
                 child: Container(
                   width: double.infinity,
-                  padding: EdgeInsets.symmetric(vertical: 21, horizontal: 0),
+                  padding: EdgeInsets.symmetric(vertical: 24, horizontal: 0),
                   child: Stack(
                     // mainAxisAlignment: MainAxisAlignment.center,
                     alignment: Alignment.center,
@@ -115,28 +127,27 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  SnackBar signoutSnackBar(BuildContext context) {
-    return SnackBar(
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      content: Flex(
-        direction: Axis.horizontal,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: FaIcon(FontAwesomeIcons.circleXmark),
-          ),
-          Text(
-            'Signed out',
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium!.copyWith(fontSize: 15),
-          ),
-        ],
+  void showCustomSnackbar({String? label, Icon? icon}) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        content: Flex(
+          direction: Axis.horizontal,
+          children: [
+            Padding(padding: const EdgeInsets.all(9.0), child: icon),
+            Text(
+              label ?? '',
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium!.copyWith(fontSize: 15),
+            ),
+          ],
+        ),
+        behavior: SnackBarBehavior.floating,
+        margin: EdgeInsets.all(8),
+        duration: Duration(seconds: 3),
+        shape: StadiumBorder(),
       ),
-      behavior: SnackBarBehavior.floating,
-      margin: EdgeInsets.all(8),
-      duration: Duration(seconds: 3),
-      shape: StadiumBorder(),
     );
   }
 
