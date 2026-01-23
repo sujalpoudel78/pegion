@@ -7,6 +7,7 @@ class AuthField extends StatelessWidget {
   final bool obscure;
   final TextInputAction? textInputAction;
   final ValueChanged? onSubmitted;
+  final List<String>? autofillHints;
 
   const AuthField({
     super.key,
@@ -16,7 +17,7 @@ class AuthField extends StatelessWidget {
     this.errorMessage,
     this.textInputAction,
     this.onSubmitted,
-    
+    this.autofillHints,
   });
 
   @override
@@ -26,6 +27,7 @@ class AuthField extends StatelessWidget {
     return TextField(
       controller: controller,
       obscureText: obscure,
+      autofillHints: autofillHints,
       textInputAction: textInputAction,
       onSubmitted: onSubmitted,
       decoration: InputDecoration(

@@ -76,99 +76,105 @@ class _RegisterPageState extends State<RegisterPage> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: SingleChildScrollView(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Register Now",
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
-                  SizedBox(height: 15),
-                  AuthField(
-                    textInputAction: TextInputAction.next,
-                    controller: _name,
-                    hintText: 'Display Name',
-                    // if it works dont touch it
-                    errorMessage: _name.text.isEmpty ? _errorMessage : null,
-                  ),
-                  SizedBox(height: 15),
-                  AuthField(
-                    textInputAction: TextInputAction.next,
-                    controller: _email,
-                    hintText: 'Email',
-                    errorMessage:
-                        _errorMessage != null &&
-                            !_errorMessage!.contains('Password')
-                        ? _errorMessage
-                        : null,
-                  ),
-                  SizedBox(height: 15),
-                  AuthField(
-                    textInputAction: TextInputAction.next,
-                    controller: _password,
-                    hintText: 'Password',
-                    obscure: true,
-                    errorMessage:
-                        _errorMessage != null &&
-                            (_errorMessage!.contains('Password') ||
-                                _errorMessage!.contains(
-                                  'fill all the given fields',
-                                ))
-                        ? _errorMessage
-                        : null,
-                  ),
-                  SizedBox(height: 15),
-                  AuthField(
-                    textInputAction: TextInputAction.done,
-                    onSubmitted: (_) => register(),
-                    controller: _confirmPassword,
-                    hintText: 'Confirm Password',
-                    obscure: true,
-                    errorMessage:
-                        _errorMessage != null &&
-                            (_errorMessage!.contains('Password') ||
-                                _errorMessage!.contains(
-                                  'fill all the given fields',
-                                ))
-                        ? _errorMessage
-                        : null,
-                  ),
-                  SizedBox(height: 15),
-                  if (_errorMessage != null) ...[
+              child: AutofillGroup(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
                     Text(
-                      _errorMessage!,
-                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                        color: Theme.of(context).colorScheme.error,
+                      "Register Now",
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                    SizedBox(height: 15),
+                    AuthField(
+                      autofillHints: [AutofillHints.name],
+                      textInputAction: TextInputAction.next,
+                      controller: _name,
+                      hintText: 'Display Name',
+                      // if it works dont touch it
+                      errorMessage: _name.text.isEmpty ? _errorMessage : null,
+                    ),
+                    SizedBox(height: 15),
+                    AuthField(
+                      autofillHints: [AutofillHints.email],
+                      textInputAction: TextInputAction.next,
+                      controller: _email,
+                      hintText: 'Email',
+                      errorMessage:
+                          _errorMessage != null &&
+                              !_errorMessage!.contains('Password')
+                          ? _errorMessage
+                          : null,
+                    ),
+                    SizedBox(height: 15),
+                    AuthField(
+                      autofillHints: [AutofillHints.newPassword],
+                      textInputAction: TextInputAction.next,
+                      controller: _password,
+                      hintText: 'Password',
+                      obscure: true,
+                      errorMessage:
+                          _errorMessage != null &&
+                              (_errorMessage!.contains('Password') ||
+                                  _errorMessage!.contains(
+                                    'fill all the given fields',
+                                  ))
+                          ? _errorMessage
+                          : null,
+                    ),
+                    SizedBox(height: 15),
+                    AuthField(
+                      autofillHints: [AutofillHints.newPassword],
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => register(),
+                      controller: _confirmPassword,
+                      hintText: 'Confirm Password',
+                      obscure: true,
+                      errorMessage:
+                          _errorMessage != null &&
+                              (_errorMessage!.contains('Password') ||
+                                  _errorMessage!.contains(
+                                    'fill all the given fields',
+                                  ))
+                          ? _errorMessage
+                          : null,
+                    ),
+                    SizedBox(height: 15),
+                    if (_errorMessage != null) ...[
+                      Text(
+                        _errorMessage!,
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                      ),
+                      SizedBox(height: 9),
+                    ],
+                    authButtonFilled(
+                      onPressed: register,
+                      text: 'Register',
+                      isLoading: _isLoading,
+                    ),
+                    SizedBox(height: 20),
+                    Text(
+                      'or',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontFamily: 'Satoshi',
                       ),
                     ),
-                    SizedBox(height: 9),
+                    // SizedBox(height: 20),
+                    // SocialProviderButton(),
+                    // SizedBox(height: 20),
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: Text(
+                        'Login',
+                        style: Theme.of(
+                          context,
+                        ).textTheme.headlineSmall!.copyWith(fontSize: 12),
+                      ),
+                    ),
                   ],
-                  authButtonFilled(
-                    onPressed: register,
-                    text: 'Register',
-                    isLoading: _isLoading,
-                  ),
-                  SizedBox(height: 20),
-                  Text(
-                    'or',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w900,
-                      fontFamily: 'Satoshi',
-                    ),
-                  ),
-                  // SizedBox(height: 20),
-                  // SocialProviderButton(),
-                  // SizedBox(height: 20),
-                  TextButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: Text(
-                      'Login',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.headlineSmall!.copyWith(fontSize: 12),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ),

@@ -97,104 +97,114 @@ class _LoginPageState extends State<LoginPage> {
                         horizontal: 20,
                         vertical: 10,
                       ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'PEGION',
-                            style: Theme.of(context).textTheme.headlineLarge,
-                          ),
-                          SizedBox(height: 30),
-                          Text(
-                            "Welcome Back",
-                            style: Theme.of(context).textTheme.headlineMedium,
-                          ),
-                          SizedBox(height: 30),
-                          AuthField(
-                            textInputAction: TextInputAction.next,
-                            controller: _email,
-                            hintText: 'Email',
-                            errorMessage: _errorMessage,
-                          ),
-                          SizedBox(height: 15),
-                          AuthField(
-                            textInputAction: TextInputAction.done,
-                            onSubmitted: (_) => login(),
-                            controller: _password,
-                            hintText: 'Password',
-                            obscure: true,
-                            errorMessage: _errorMessage,
-                          ),
-                          SizedBox(height: 15),
-                          authButtonFilled(
-                            onPressed: login,
-                            text: 'Login',
-                            isLoading: _isLoading,
-                          ),
-                          if (_errorMessage != null) ...[
-                            SizedBox(height: 12),
+                      child: AutofillGroup(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
                             Text(
-                              _errorMessage!,
-                              style: Theme.of(context).textTheme.bodySmall!
-                                  .copyWith(
-                                    color: Theme.of(context).colorScheme.error,
-                                  ),
+                              'PEGION',
+                              style: Theme.of(context).textTheme.headlineLarge,
+                            ),
+                            SizedBox(height: 30),
+                            Text(
+                              "Welcome Back",
+                              style: Theme.of(context).textTheme.headlineSmall,
+                            ),
+                            SizedBox(height: 30),
+                            AuthField(
+                              autofillHints: [AutofillHints.email],
+                              textInputAction: TextInputAction.next,
+                              controller: _email,
+                              hintText: 'Email',
+                              errorMessage: _errorMessage,
+                            ),
+                            SizedBox(height: 15),
+                            AuthField(
+                              autofillHints: [AutofillHints.password],
+                              textInputAction: TextInputAction.done,
+                              onSubmitted: (_) => login(),
+                              controller: _password,
+                              hintText: 'Password',
+                              obscure: true,
+                              errorMessage: _errorMessage,
+                            ),
+                            SizedBox(height: 15),
+                            authButtonFilled(
+                              onPressed: login,
+                              text: 'Login',
+                              isLoading: _isLoading,
+                            ),
+                            if (_errorMessage != null) ...[
+                              SizedBox(height: 12),
+                              Text(
+                                _errorMessage!,
+                                style: Theme.of(context).textTheme.bodySmall!
+                                    .copyWith(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.error,
+                                    ),
+                              ),
+                            ],
+                            TextButton(
+                              style: ButtonStyle(
+                                overlayColor: WidgetStatePropertyAll(
+                                  Colors.transparent,
+                                ),
+                                splashFactory: NoSplash.splashFactory,
+                              ),
+                              onPressed: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ForgotPassPage(),
+                                ),
+                              ),
+                              child: Text(
+                                'Forgot Password?',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineSmall!
+                                    .copyWith(
+                                      fontSize: 12,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.primary,
+                                    ),
+                              ),
+                            ),
+                            SocialProviderButton(
+                              onPressed: loginWithGoogle,
+                              isLoading: _isGoogleLoading,
+                            ),
+                            SizedBox(height: 10),
+                            TextButton(
+                              style: ButtonStyle(
+                                overlayColor: WidgetStatePropertyAll(
+                                  Colors.transparent,
+                                ),
+                                splashFactory: NoSplash.splashFactory,
+                              ),
+                              onPressed: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => RegisterPage(),
+                                ),
+                              ),
+                              child: Text(
+                                'Register',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineSmall!
+                                    .copyWith(
+                                      fontSize: 12,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.primary,
+                                    ),
+                              ),
                             ),
                           ],
-                          TextButton(
-                            style: ButtonStyle(
-                              overlayColor: WidgetStatePropertyAll(
-                                Colors.transparent,
-                              ),
-                              splashFactory: NoSplash.splashFactory,
-                            ),
-                            onPressed: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => ForgotPassPage(),
-                              ),
-                            ),
-                            child: Text(
-                              'Forgot Password?',
-                              style: Theme.of(context).textTheme.headlineSmall!
-                                  .copyWith(
-                                    fontSize: 12,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.primary,
-                                  ),
-                            ),
-                          ),
-                          SocialProviderButton(
-                            onPressed: loginWithGoogle,
-                            isLoading: _isGoogleLoading,
-                          ),
-                          SizedBox(height: 10),
-                          TextButton(
-                            style: ButtonStyle(
-                              overlayColor: WidgetStatePropertyAll(
-                                Colors.transparent,
-                              ),
-                              splashFactory: NoSplash.splashFactory,
-                            ),
-                            onPressed: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => RegisterPage(),
-                              ),
-                            ),
-                            child: Text(
-                              'Register',
-                              style: Theme.of(context).textTheme.headlineSmall!
-                                  .copyWith(
-                                    fontSize: 12,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.primary,
-                                  ),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
