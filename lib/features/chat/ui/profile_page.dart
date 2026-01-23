@@ -1,12 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:pegion/features/auth/auth_gate.dart';
 import 'package:pegion/features/auth/controller/auth_controller.dart';
+import 'package:pegion/features/chat/ui/custom_snackbar.dart';
 import 'package:pegion/features/chat/ui/details_page.dart';
 import 'package:pegion/features/chat/ui/profile_settings_tile.dart';
 
 class ProfilePage extends StatefulWidget {
-  ProfilePage({super.key});
+  const ProfilePage({super.key});
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();
@@ -17,13 +19,16 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Future passwordReset() async {
     try {
-      showCustomSnackbar(
+      await _authController.sendPasswordReset(
+        FirebaseAuth.instance.currentUser!.email!,
+      );
+      showCustomSnackBar(
+        context,
         icon: FaIcon(FontAwesomeIcons.check),
         label: 'Check your email to continue',
       );
-      _authController.sendPasswordReset();
     } on FirebaseAuthException catch (e) {
-      showCustomSnackbar(label: e.toString());
+      showCustomSnackBar(context, label: e.toString());
     }
   }
 
@@ -75,7 +80,11 @@ class _ProfilePageState extends State<ProfilePage> {
               child: FilledButton(
                 onPressed: () async {
                   await signOut();
-                  Navigator.pop(context);
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (_) => AuthGate()),
+                    (route) => false,
+                  );
                 },
                 style: FilledButton.styleFrom(
                   backgroundColor: Theme.of(context).colorScheme.error,
@@ -123,30 +132,6 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  void showCustomSnackbar({String? label, Icon? icon}) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        content: Flex(
-          direction: Axis.horizontal,
-          children: [
-            Padding(padding: const EdgeInsets.all(9.0), child: icon),
-            Text(
-              label ?? '',
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium!.copyWith(fontSize: 15),
-            ),
-          ],
-        ),
-        behavior: SnackBarBehavior.floating,
-        margin: EdgeInsets.all(8),
-        duration: Duration(seconds: 3),
-        shape: StadiumBorder(),
       ),
     );
   }

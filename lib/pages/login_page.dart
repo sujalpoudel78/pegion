@@ -3,6 +3,7 @@ import 'package:pegion/features/auth/controller/auth_controller.dart';
 import 'package:pegion/features/auth/ui/auth_field.dart';
 import 'package:pegion/features/auth/ui/filled_button.dart';
 import 'package:pegion/features/auth/ui/social_provider_button.dart';
+import 'package:pegion/pages/forgot_pass_page.dart';
 import 'package:pegion/pages/register_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -140,7 +141,30 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                             ),
                           ],
-                          SizedBox(height: 30),
+                          TextButton(
+                            style: ButtonStyle(
+                              overlayColor: WidgetStatePropertyAll(
+                                Colors.transparent,
+                              ),
+                              splashFactory: NoSplash.splashFactory,
+                            ),
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ForgotPassPage(),
+                              ),
+                            ),
+                            child: Text(
+                              'Forgot Password?',
+                              style: Theme.of(context).textTheme.headlineSmall!
+                                  .copyWith(
+                                    fontSize: 12,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
+                                  ),
+                            ),
+                          ),
                           SocialProviderButton(
                             onPressed: loginWithGoogle,
                             isLoading: _isGoogleLoading,

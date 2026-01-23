@@ -124,7 +124,7 @@ class AuthController {
     await _firestore.collection('Users').doc(uid).update({'name': newName});
   }
 
-  Future<void> sendPasswordReset() async {
-    await _auth.sendPasswordResetEmail(email: currentUserEmail);
+  Future<void> sendPasswordReset(String email) async {
+    await _auth.sendPasswordResetEmail(email: email);
   }
 }
