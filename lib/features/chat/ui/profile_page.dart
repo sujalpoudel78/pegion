@@ -72,6 +72,69 @@ class _ProfilePageState extends State<ProfilePage> {
                   icon: FaIcon(FontAwesomeIcons.lock),
                   onTap: () => passwordReset(),
                 ),
+                ProfileSettingsTile(
+                  label: 'Delete Account',
+                  textColor: Theme.of(context).colorScheme.error,
+                  icon: FaIcon(
+                    FontAwesomeIcons.trash,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                  onTap: () {
+                    showDialog(
+                      context: context,
+                      builder: (_) => AlertDialog(
+                        title: Text('Are you sure?'),
+                        content: SingleChildScrollView(
+                          child: ListBody(
+                            children: [
+                              Text(
+                                'This will delete your account but not your chats',
+                              ),
+                              SizedBox(height: 5),
+                              Text(
+                                'To delete your chats, manually delete every chat in the home page',
+                              ),
+                              SizedBox(height: 5),
+                              Text(
+                                'This action cannot be undone',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  // color: Theme.of(context).colorScheme.error,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: Text('No'),
+                          ),
+                          TextButton(
+                            onPressed: () async {
+                              await _authController.deleteAccount();
+                              if (mounted) {
+                                Navigator.pushAndRemoveUntil(
+                                  context,
+                                  MaterialPageRoute(builder: (_) => AuthGate()),
+                                  (_) => false,
+                                );
+                              }
+                            },
+                            child: Text(
+                              'Yes',
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
                 // TextField() TODO remove this
               ],
             ),
@@ -98,14 +161,16 @@ class _ProfilePageState extends State<ProfilePage> {
                     // mainAxisAlignment: MainAxisAlignment.center,
                     alignment: Alignment.center,
                     children: [
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: FaIcon(
-                          FontAwesomeIcons.arrowRightFromBracket,
-                          color: Theme.of(context).colorScheme.onPrimary,
-                          size: 21,
-                        ),
-                      ),
+                      _isSignoutLoading
+                          ? SizedBox()
+                          : Align(
+                              alignment: Alignment.centerLeft,
+                              child: FaIcon(
+                                FontAwesomeIcons.arrowRightFromBracket,
+                                color: Theme.of(context).colorScheme.onPrimary,
+                                size: 21,
+                              ),
+                            ),
                       _isSignoutLoading
                           ? SizedBox(
                               height: 21,
@@ -142,8 +207,6 @@ class _ProfilePageState extends State<ProfilePage> {
     });
 
     await FirebaseAuth.instance.signOut();
-
-    await Future.delayed(Duration(seconds: 1));
 
     setState(() {
       _isSignoutLoading = false;

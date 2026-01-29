@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ProfileSettingsTile extends StatelessWidget {
+  final Color? textColor;
   final String label;
   final Icon icon;
   final VoidCallback? onTap;
@@ -9,6 +10,7 @@ class ProfileSettingsTile extends StatelessWidget {
     required this.label,
     required this.icon,
     this.onTap,
+    this.textColor,
   });
 
   @override
@@ -30,6 +32,7 @@ class ProfileSettingsTile extends StatelessWidget {
               label,
               style: TextStyle(
                 fontSize: 18,
+                color: textColor,
                 fontVariations: [FontVariation('wght', 600)],
               ),
             ),
