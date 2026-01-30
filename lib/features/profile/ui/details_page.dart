@@ -78,7 +78,7 @@ class _DetailsPageState extends State<DetailsPage> {
           child: Column(
             children: [
               Text(
-                'data',
+                'Display Name',
                 style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                   fontVariations: [FontVariation('wght', 600)],
                   fontSize: 24,

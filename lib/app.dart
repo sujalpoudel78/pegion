@@ -7,6 +7,11 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(title: 'PEGION', theme: AppTheme.dark, home: AuthGate());
+    return MaterialApp(
+      title: 'PEGION',
+      theme: AppTheme.dark,
+      home: AuthGate(),
+      debugShowCheckedModeBanner: false,
+    );
   }
 }

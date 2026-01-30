@@ -4,7 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:pegion/features/auth/auth_gate.dart';
 import 'package:pegion/features/auth/controller/auth_controller.dart';
 import 'package:pegion/features/chat/ui/custom_snackbar.dart';
-import 'package:pegion/features/chat/ui/details_page.dart';
+import 'package:pegion/features/profile/ui/details_page.dart';
 import 'package:pegion/features/chat/ui/profile_settings_tile.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -135,7 +135,6 @@ class _ProfilePageState extends State<ProfilePage> {
                     );
                   },
                 ),
-                // TextField() TODO remove this
               ],
             ),
             Padding(

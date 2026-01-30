@@ -101,11 +101,16 @@ class _LoginPageState extends State<LoginPage> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
+                            Image.asset(
+                              'assets/icon/foreground.png',
+                              height: 66,
+                            ),
+                            SizedBox(height: 10),
                             Text(
                               'PEGION',
                               style: Theme.of(context).textTheme.headlineLarge,
                             ),
-                            SizedBox(height: 30),
+                            SizedBox(height: 10),
                             Text(
                               "Welcome Back",
                               style: Theme.of(context).textTheme.headlineSmall,

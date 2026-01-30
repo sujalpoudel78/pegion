@@ -93,8 +93,6 @@ class _ChatScreenState extends State<ChatScreen> {
 
   //build message list
   Widget _buildMessageList() {
-    String senderID = _authController.currentUserID;
-    print('senderID: $senderID');
 
     final currentUserID = _authController.currentUserID;
     return StreamBuilder(
