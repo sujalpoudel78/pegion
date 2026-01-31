@@ -6,6 +6,7 @@ A real time messaging app built in flutter
 
 Built as project for understanding concepts of app development, database and authentication.<br>
 **Not intended for commercial use**
+**Any kind of feedback is warmly welcomed**
 
 ## Journey
 
@@ -65,5 +66,4 @@ Days completed: 25 / 30 <br>
 
 ## Releases
 
-[Download Latest Release](https://github.com/sujalpoudel78/pegion/releases/latest)  
-To install the app, download the `.apk` from the link above and install it on your device.
+[Download Latest Release](https://github.com/sujalpoudel78/pegion/releases/latest)
