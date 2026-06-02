@@ -1,5 +1,13 @@
 # Pegion
 
+
+---
+### Archived project
+### Firebase access is restricted
+### To test a demo contact through email
+---
+
+
 A real time messaging app built in flutter
 
 ## Introduction
